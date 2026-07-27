@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Home</title>
+    </head>
+    <body>
+        <h1>Students Details</h1>
+        <table id = "personal-details">
+            <tr>
+                <th>Roll Number</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+            </tr>
+            <tr>
+                <td>{{ sdata.roll_number }}</td>
+                <td>{{ sdata.first_name }}</td>
+                <td>{{ sdata.last_name }}</td>
+            </tr>
+        </table>
+
+        <h1>Enrollment List</h1>
+
+        <table id = "enroll-table">
+            <tr>
+                <th>S. No.</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Course Description</th>
+            </tr>
+            {% for c in cs %}
+                <tr>
+                    <td>{{ c.course_id }}</td>
+                    <td>{{ c.course_code }}</td>
+                    <td>{{ c.course_name }}</td>
+                    <td>{{ c.course_description }}</td>
+                </tr>
+            {% endfor %}
+
+        </table>
+        <a href="{{ url_for('home')}}">Go Back</a>
+    </body>
+</html>
