@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1>Student Details</h1>
+
+        <table border = "2" id = "student-details-table">
+            <thead>
+            <tr>
+                <th>Student Id</th>
+                <th>Course Id</th>
+                <th>Marks</th>
+            </tr>
+            </thead>
+
+            <tbody>
+                {% for line in L %}
+                    <tr>
+                        <td>{{line['Student id']}}</td>
+                        <td>{{line['Course id']}}</td>
+                        <td>{{line['Marks']}}</td>
+                    </tr>
+                {% endfor %}
+            <tr>
+                <td colspan = "2" style="text-align:center"> Total Marks </td>
+                <td>{{total_marks_data}}</td>
+            </tr>
+            </tbody>
+        </table>
+        <br>
+        <a href="/">Go Back</a>
+    </body>
+</html>
